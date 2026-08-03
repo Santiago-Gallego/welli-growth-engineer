@@ -69,6 +69,7 @@ function App() {
     setError(null);
     setLoading(true);
     setResult(null);
+    setStats(trackView(variant));
 
     const payload = {
       especialidad: form.especialidad,
