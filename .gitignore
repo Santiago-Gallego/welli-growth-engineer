@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+analysis/welli.db
+analysis/aliados_enriquecido.csv
+
+# env files (contienen la API key local)
+api/.env
+web/.env
+
+# Node / Vite (web/ ya tiene su propio .gitignore mas especifico)
+node_modules/
+dist/
+
+# Logs de servidores locales (uvicorn/vite en background durante pruebas)
+*.log
+
+# Preparacion personal para la defensa en vivo / demo local en SQL Server:
+# no son parte del entregable oficial (script.sql en Postgres si lo es)
+GUIA_ENTREVISTA.md
+data/to_sqlserver.py
+data/script_sqlserver.sql
+
+# Slides se entregan aparte como PDF/PPTX, no como markdown en el repo
+slides/
