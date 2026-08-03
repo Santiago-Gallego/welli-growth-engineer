@@ -19,7 +19,6 @@ dist/
 
 # Preparacion personal para la defensa en vivo / demo local en SQL Server:
 # no son parte del entregable oficial (script.sql en Postgres si lo es)
-GUIA_ENTREVISTA.md
 data/to_sqlserver.py
 data/script_sqlserver.sql
 
