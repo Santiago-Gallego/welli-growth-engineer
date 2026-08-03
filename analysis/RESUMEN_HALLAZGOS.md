@@ -5,8 +5,8 @@ un crédito solicitado; el resto son leads/aliados sin actividad todavía.
 
 ## Definición de "buen aliado"
 
-Un aliado con **más de 3 solicitudes** (para no juzgar con 1 crédito), **tasa de
-conversión por encima de la mediana** de ese grupo, y **tasa de mora mayor al 15%** sobre lo
+Un aliado con **al menos 3 solicitudes** (para no juzgar con 1 crédito), **tasa de
+conversión por encima de la mediana** de ese grupo, y **tasa de mora igual o menor al 15%** sobre lo
 desembolsado. Con esta regla, 44.2% de los aliados con volumen califican como "buenos".
 Es una definición binaria simple a propósito — el objetivo es priorizar sales, no un
 modelo de riesgo.
