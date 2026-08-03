@@ -61,23 +61,30 @@ aliados_segmentados AS (
 -- 3) Ranking de segmentos (especialidad x tamano x ciudad_tier).
 --    Filtramos segmentos con al menos 5 aliados para que el promedio
 --    no lo mueva un solo caso.
+--    Las columnas pct_/tasa_ se formatean como texto con '%' -- son para
+--    lectura humana (defensa en vivo, slides), no para seguir calculando
+--    sobre ellas. Por eso el ORDER BY usa las expresiones numericas
+--    crudas (AVG(...)) y no los alias ya formateados como string.
 SELECT
     especialidad,
     tamano,
     ciudad_tier,
-    COUNT(*)                                             AS n_aliados,
-    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1)   AS pct_de_la_base,
-    ROUND(AVG(tasa_conversion), 3)                       AS tasa_conversion_prom,
-    ROUND(AVG(tasa_mora), 3)                             AS tasa_mora_prom,
-    SUM(originaciones_sanas)                             AS originaciones_sanas_total,
-    ROUND(
+    COUNT(*)                                                AS n_aliados,
+    CONCAT(CAST(ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS DECIMAL(6,1)), '%')
+                                                             AS pct_de_la_base,
+    CONCAT(CAST(ROUND(100.0 * AVG(tasa_conversion), 1) AS DECIMAL(6,1)), '%')
+                                                             AS tasa_conversion_prom,
+    CONCAT(CAST(ROUND(100.0 * AVG(tasa_mora), 1) AS DECIMAL(6,1)), '%')
+                                                             AS tasa_mora_prom,
+    SUM(originaciones_sanas)                                AS originaciones_sanas_total,
+    CONCAT(CAST(ROUND(
         100.0 * SUM(originaciones_sanas)
         / NULLIF(SUM(SUM(originaciones_sanas)) OVER (), 0), 1
-    )                                                     AS pct_de_originaciones_sanas
+    ) AS DECIMAL(6,1)), '%')                                AS pct_de_originaciones_sanas
 FROM aliados_segmentados
 GROUP BY especialidad, tamano, ciudad_tier
 HAVING COUNT(*) >= 5
-ORDER BY tasa_conversion_prom DESC, tasa_mora_prom ASC;
+ORDER BY AVG(tasa_conversion) DESC, AVG(tasa_mora) ASC;
 
 -- =====================================================================
 -- Nota de portabilidad: SUM(...) OVER () (window function sobre un
