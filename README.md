@@ -33,10 +33,12 @@ y `icp.sql` está escrito en dialecto Postgres — no necesitas `load_db.py` en 
 ```bash
 cd api
 pip install -r requirements.txt
-cp .env.example .env   # ajusta WELLI_API_KEY si quieres
-set WELLI_API_KEY=dev-local-key-change-me  # PowerShell: $env:WELLI_API_KEY = "..."
+cp .env.example .env   # WELLI_API_KEY=dev-local-key-change-me por defecto, se carga solo
 python -m uvicorn main:app --reload --port 8000
 ```
+
+Si cambias `WELLI_API_KEY` en `api/.env`, cambia también `VITE_API_KEY` en
+`web/.env` al mismo valor — tienen que coincidir.
 
 Prueba rápida:
 
