@@ -72,7 +72,7 @@ en `localStorage` (sin PII: no se piden ni persisten nombre, NIT ni datos de con
 
 ### 5. Slides
 
-Se entregan por separado (PDF/PPTX), no están en este repo.
+Se entregan por separado (PPTX), no están en este repo.
 
 ## Decisiones y supuestos
 
