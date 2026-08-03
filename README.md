@@ -1,7 +1,7 @@
 # Welli · Lead Scoring de Aliados Médicos
 
 Prueba técnica Growth Engineer. Repo único con las 4 partes: EDA, API + formulario
-con A/B test, query ICP en SQL, y slides de negocio.
+con A/B test y query ICP en SQL.
 
 ## Arquitectura en 3 líneas
 
